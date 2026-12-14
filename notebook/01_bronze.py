@@ -1,4 +1,6 @@
-# Databricks notebook source
+#Databricks notebook source
+
+
 #instellingen
 
 from pyspark.sql import functions as F
@@ -10,7 +12,9 @@ bron_bestand = "afspraken_synthetisch.csv"
 
 spark.sql(f"CREATE VOLUME IF NOT EXISTS {catalog}.{schema}.{volume}")
 
+
 # COMMAND ----------
+
 
 #data inlezen
 
@@ -20,7 +24,9 @@ df = spark.read.csv(pad, header=True)
 print(df.count())
 df.show(5)
 
+
 # COMMAND ----------
+
 
 #laadtijd & bronnaam toevoegen
 
@@ -28,7 +34,9 @@ bronze = (df
     .withColumn("_laadtijd", F.current_timestamp())
     .withColumn("_bron", F.lit(bron_bestand)))
 
+
 # COMMAND ----------
+
 
 #wegschrijven als Delta-tabel
 
